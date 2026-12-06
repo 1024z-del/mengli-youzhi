@@ -358,6 +358,22 @@ textarea:focus { border-color: #6c5ce7; }
   overflow-x: visible;
   overflow-y: visible;
 }
+/* 展开后：标签直接参与整行排版，从「此时天气：」起每行排满，不再只占右侧窄条 */
+.chip-row.open {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  row-gap: 6px;
+}
+.chip-row.open .chip-row-inner,
+.chip-row.open .chip-row-inner.one-line {
+  display: contents;
+}
+.chip-row.open .chip-row-label {
+  line-height: 26px;
+}
+.chip-row.open .chip-toggle-btn {
+  order: 1;
+}
 .sticker-bar span { font-size: 13px; color: #888; }
 .chip-row-inner > span { font-size: 13px; color: #888; flex-shrink: 0; }
 .chip-toggle-btn {
